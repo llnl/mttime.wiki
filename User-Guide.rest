@@ -65,18 +65,39 @@ a single root directory called `project`:
         |  BK.QRDG.00.12.0000.ZDS
         |  ...
 
-Under project there is the input parameter file `mtinv.in` which contains
+Under project there is the input parameter file ``mtinv.in`` which contains
 headers and a station table:
 
-.. literalinclude:: example/mtinv.in
-   :language: text
+.. code-block:: text
+
+   origin         2019-07-16T20:11:01.470000Z
+   longitude      -121.7568
+   latitude       37.8187
+   depth          10,12,20
+   path_to_data   40191336
+   path_to_green  40191336/gil7
+   green          herrmann
+   components     ZRT
+   degree         5
+   weight         distance
+   plot           1
+   correlate      0
+       station  distance  azimuth  ts  npts   dt  used  longitude  latitude
+    BK.QRDG.00     80.99   335.29  31   150 1.00     1    -122.14     38.48
+    BK.RUSS.00     81.16   353.18  32   100 1.00     1    -121.87     38.54
+     BK.CVS.00     84.88   313.73  31   100 1.00     1    -122.46     38.35
+    BK.OAKV.00     88.89   320.02  30   100 1.00     1    -122.41     38.43
+    BK.FARB.00    110.46   263.41  30   100 1.00     1    -123.00     37.70
+     BK.SAO.00    120.23   166.71  31   150 1.00     1    -121.45     36.76
+     BK.CMB.00    122.83    78.33  30   150 1.00     1    -120.39     38.03
+    BK.MNRC.00    132.06   333.21  32   150 1.00     1    -122.44     38.88
 
 When you call the :class:`~tdmtpy.configure.Configure` object it will parse the input
 text file.
 
 .. code-block:: python
 
-   config = tdmtpy.Configure(path_to_file="mtinv.in")
+   >>> config = tdmtpy.Configure(path_to_file="mtinv.in")
 
 The headers have two columns: a parameter name and its corresponding value. If the values are left blank,
 the default values will be used instead. A descrption of the parameters are shown here:
@@ -200,8 +221,7 @@ Running the inversion with the example above will generate the following outputs
   * d12.0000.mtinv.out
   * d20.0000.mtinv.out
 
-.. literalinclude:: example/d10.0000.mtinv.out
-   :language: text
+[[https://github.com/LLNL/tdmtpy/blob/master/examples/notebooks/solution/d10.0000.mtinv.out]]
 
 * Figures:
 
@@ -210,13 +230,13 @@ Running the inversion with the example above will generate the following outputs
   * bbwaves.d20.0000.00.eps
   * depth.bbmw.eps
 
-.. figure:: example/bbwaves.d10.0000.00.png
+[[https://github.com/LLNL/tdmtpy/blob/master/examples/notebooks/solution/bbwaves.d10.0000.00.png]]
 
 Since we performed the inversion at multiple source depths, in addition to the standard
 focal mechanism and waveform figures, the plotting function will also generate a figure that 
 shows the solution as function of source depth.
 
-.. figure:: example/depth.bbmw.png
+[[https://github.com/LLNL/tdmtpy/blob/master/examples/notebooks/solution/depth.bbmw.png]]
 
 For more details about the plotting function refer to the documentation
 :func:`~tdmtpy.inversion.Inversion.plot`.
