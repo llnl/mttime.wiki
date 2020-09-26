@@ -6,10 +6,8 @@ User Guide
 ==========
 
 The user guide covers the inverse routine and file structure. Users brand new
-to moment tensor inversion should check out the Jupyter Notebook `tutorials` for an
+to moment tensor inversion should check out the Jupyter Notebook tutorials for an
 complete example that includes data processing and synthetics calculation.
-
-Further information on any specific method can be obtained in the API reference.
 
 Basics
 ------
